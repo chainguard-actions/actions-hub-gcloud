@@ -84,5 +84,28 @@ if [ "$command" = "gcloud" ] && [ "$1" = "beta" ]; then
 fi
 
 if [ ! $# -eq 0 ]; then
-    "$command" "$@"
+    # Split the arguments quote-aware (as upstream's eval did) but without
+    # evaluating them: ';', '|', '&', backticks and $(...) stay literal text.
+    # The args input may arrive as a single string, so re-tokenize "$*".
+    printf '%s' "$*" | xargs -r true >/dev/null   # fails on an unmatched quote
+    # xargs only tokenizes; each token is re-emitted single-quoted (with
+    # embedded quotes escaped) so the eval below only rebuilds "$@" and never
+    # evaluates the token contents. The command keeps the script's own stdin.
+    quote_script=$(cat <<'EOF'
+q="'"
+for a do
+  out=
+  while :; do
+    case $a in
+      *"$q"*) pre=${a%%"$q"*}; out=$out$pre$q\\$q$q; a=${a#*"$q"} ;;
+      *) out=$out$a; break ;;
+    esac
+  done
+  printf "'%s' " "$out"
+done
+EOF
+)
+    quoted=$(printf '%s' "$*" | xargs -r sh -c "$quote_script" sh)
+    eval "set -- $quoted"
+    exec "$command" "$@"
 fi
