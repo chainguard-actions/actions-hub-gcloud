@@ -36,6 +36,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | 593.0.0 | [`593.0.0`](https://github.com/chainguard-actions/actions-hub-gcloud/tree/593.0.0) | [`0aba3ab`](https://github.com/actions-hub/gcloud/commit/0aba3ab997ae61b21228d935fe9e037695040ebb) | [`HARDENING.md`](https://github.com/chainguard-actions/actions-hub-gcloud/blob/593.0.0/HARDENING.md) |
 | 594.0.0 | [`594.0.0`](https://github.com/chainguard-actions/actions-hub-gcloud/tree/594.0.0) | [`42a7cb3`](https://github.com/actions-hub/gcloud/commit/42a7cb3e168508c840432b9db92a97cd81609d44) | [`HARDENING.md`](https://github.com/chainguard-actions/actions-hub-gcloud/blob/594.0.0/HARDENING.md) |
 | 594.0.1 | [`594.0.1`](https://github.com/chainguard-actions/actions-hub-gcloud/tree/594.0.1) | [`6d3a3fe`](https://github.com/actions-hub/gcloud/commit/6d3a3fe3be5d8913f3145cfddbe52d50491bc2a9) | [`HARDENING.md`](https://github.com/chainguard-actions/actions-hub-gcloud/blob/594.0.1/HARDENING.md) |
+| 595.0.0 | [`595.0.0`](https://github.com/chainguard-actions/actions-hub-gcloud/tree/595.0.0) | [`defac3c`](https://github.com/actions-hub/gcloud/commit/defac3ca35ec6ec173270375d3c7b267d44ed23c) | [`HARDENING.md`](https://github.com/chainguard-actions/actions-hub-gcloud/blob/595.0.0/HARDENING.md) |
 
 ## Privacy
 
